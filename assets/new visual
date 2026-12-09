@@ -1,0 +1,133 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    --paper: #F2EFE7;
+    --ink: #342D2B;
+    --oxblood: #662C36;
+    --line: #C9C2B5;
+    --font: Baskerville, "Libre Baskerville", Georgia, serif;
+}
+
+/* Background */
+
+html body,
+body main,
+body .home-header-half,
+body .home-header-no-image,
+body .portfolio-contents,
+body #table-of-contents {
+    background-color: var(--paper) !important;
+    color: var(--ink) !important;
+}
+
+/* Baskerville throughout */
+
+body,
+body h1, body h2, body h3,
+body h4, body h5, body h6,
+body p, body a, body li,
+body button, body input, body select,
+body textarea, body figcaption,
+body .tagline, body .navbar,
+body .navbar-brand, body .btn,
+body .chapter-title, body footer {
+    font-family: var(--font) !important;
+    letter-spacing: normal !important;
+}
+
+body {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+/* Headings */
+
+body h1, body h2, body h3,
+body h4, body h5, body h6,
+body .home-header-half .home-title,
+body .portfolio-contents h1 {
+    color: var(--oxblood) !important;
+    font-weight: 400 !important;
+}
+
+/* Navigation and footer */
+
+body .navbar,
+body footer {
+    background-color: var(--oxblood) !important;
+    color: var(--paper) !important;
+    border: none !important;
+}
+
+body .navbar a,
+body footer a {
+    color: var(--paper) !important;
+}
+
+/* Links */
+
+body a,
+body .contents-list a,
+body .back-cover {
+    color: var(--oxblood) !important;
+    text-underline-offset: 4px;
+}
+
+/* Buttons */
+
+body .btn,
+body .home-header-half .btn {
+    background: var(--oxblood) !important;
+    border: 1px solid var(--oxblood) !important;
+    color: var(--paper) !important;
+    border-radius: 0 !important;
+    text-transform: none !important;
+}
+
+body .btn:hover {
+    background: #421C23 !important;
+}
+
+/* Painting */
+
+body .home-header-half img {
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Contents */
+
+body .list-group-item,
+body .contents-list li {
+    background: transparent !important;
+    border-color: var(--line) !important;
+}
+
+/* Remove decorative flourishes */
+
+body .home-title::after,
+body .contents-ornament {
+    display: none !important;
+}
+
+/* Essay styling */
+
+body blockquote {
+    background: transparent !important;
+    border-left: 2px solid var(--oxblood);
+    padding: 0.5rem 1.5rem;
+}
+
+body hr {
+    border: none !important;
+    border-top: 1px solid var(--line) !important;
+    opacity: 1;
+}
+
+body figcaption {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #696158 !important;
+}
