@@ -11,7 +11,6 @@ permalink: /contents/
       {% if essay.title and essay.order and essay.hide_from_nav != true and essay.part_divider != true %}
       <li>
         <a href="{{ essay.url | relative_url }}">
-          <span class="contents-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
           <span>{{ essay.title | escape }}</span>
         </a>
       </li>
