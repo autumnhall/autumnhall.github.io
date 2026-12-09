@@ -1,1 +1,20 @@
+/* Tables */
 
+table {
+    background-color: var(--ivory);
+}
+
+th, td {
+    border-color: var(--gold) !important;
+}
+
+/* Sidebars and contents */
+
+.list-group-item {
+    background-color: var(--paper) !important;
+    border-color: #D8CCB4;
+}
+
+.list-group-item:hover {
+    background-color: #EBE4D5 !important;
+}
