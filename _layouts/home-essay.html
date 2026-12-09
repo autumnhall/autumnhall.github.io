@@ -2,7 +2,7 @@
 layout: default
 gallery: true
 ---
-
+<section class="exhibition-cover">
 {%- comment -%}
 Check if there's only one actual essay (excluding README)
 Essays have both title and order in front matter
@@ -678,50 +678,5 @@ body {
     }
 }
 </style>
-
-<section class="exhibition-cover">
-
-    <div class="exhibition-grid">
-
-        <div class="exhibition-title-panel">
-
-            <div class="exhibition-label">
-                University of Virginia
-                <br>Fall 2026
-            </div>
-
-            <h1 class="exhibition-title">
-                {{ site.title }}
-            </h1>
-
-            <div class="exhibition-ornament" aria-hidden="true">❦</div>
-
-            <p class="exhibition-author">
-                {{ site.author }}
-            </p>
-
-            <a href="#table-of-contents"
-               class="exhibition-button">
-                Explore the Portfolio
-            </a>
-
-        </div>
-
-        <figure class="exhibition-artwork">
-
-            <div class="exhibition-frame">
-                <img src="{{ site.data.theme.featured-image | relative_url }}"
-                     alt="Two women dressing in an eighteenth-century interior">
-            </div>
-
-            <figcaption>
-                François Boucher, La Toilette (1742)
-            </figcaption>
-
-        </figure>
-
-    </div>
-
-</section>
 
 {%- endif -%}
