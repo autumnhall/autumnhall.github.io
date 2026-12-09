@@ -3,4 +3,4 @@ title: Class Handout
 order: 1
 part: Assignments
 ---
-<a href="assets/img/DAT_AGH_Wk12Handout.2.pdf" class="image fit"><img src="assets/img/DAT_AGH_Wk12Handout.2.pdf" alt=""></a>
+[DAT_AGH_Wk12Handout (3).pdf](https://github.com/user-attachments/files/36119997/DAT_AGH_Wk12Handout.3.pdf)
