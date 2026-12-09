@@ -1,112 +1,108 @@
 
 ---
 title: Table of Contents
-layout: page-narrow
+layout: page
 permalink: /contents/
 ---
 
 <style>
 .portfolio-contents {
-    max-width: 850px;
-    margin: 2rem auto 5rem;
-    padding: 2rem;
-    background: #F7F3E9;
+    max-width: 950px;
+    margin: 3rem auto 5rem;
+    padding: 0 1.5rem;
+    font-family: Baskerville, "Libre Baskerville", Georgia, serif;
 }
 
-.contents-heading {
-    text-align: center;
-    font-family: Baskerville, Georgia, serif;
-    font-size: clamp(2.5rem, 6vw, 4rem);
+.portfolio-contents h1 {
+    font-size: 3.5rem;
     font-weight: normal;
-    color: #344C50;
+    color: #662C36;
+    margin-bottom: 2.5rem;
 }
 
-.contents-ornament {
-    text-align: center;
-    color: #A58B58;
-    font-size: 2rem;
-    margin: 1rem 0 3rem;
-}
-
-.contents-list {
-    list-style: none;
+.portfolio-contents .contents-list {
+    list-style: none !important;
     padding: 0;
-    border-top: 3px double #B29A6A;
-    border-bottom: 3px double #B29A6A;
+    margin: 0;
+    border-top: 1px solid #C9C2B5;
 }
 
-.contents-list li {
-    border-bottom: 1px solid #D8CCB4;
+.portfolio-contents .contents-list li {
+    list-style: none !important;
+    border-bottom: 1px solid #C9C2B5;
+    padding: 0;
 }
 
-.contents-list li:last-child {
-    border-bottom: none;
+.portfolio-contents .contents-list li::marker {
+    content: "";
 }
 
-.contents-list a {
-    display: flex;
+.portfolio-contents .contents-list li::before {
+    content: none !important;
+}
+
+.portfolio-contents .contents-list a {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
     align-items: baseline;
-    gap: 1.5rem;
-    padding: 1.4rem 0.75rem;
-    text-decoration: none;
-    font-family: Baskerville, Georgia, serif;
+    gap: 1rem;
+    padding: 1.35rem 0;
     font-size: 1.4rem;
-    color: #344C50;
-    transition: background-color 0.2s ease;
+    color: #662C36;
+    text-decoration: none;
 }
 
-.contents-list a:hover {
-    background: #EBE4D5;
-    color: #783B35;
+.portfolio-contents .contents-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    background: transparent;
 }
 
-.contents-number {
-    color: #776343;
-    font-size: 0.9rem;
-    min-width: 2rem;
+.portfolio-contents .contents-number {
+    font-size: 1rem;
+    color: #685E56;
 }
 
-.contents-arrow {
-    margin-left: auto;
-    color: #A58B58;
-}
-
-.back-cover {
-    display: block;
-    text-align: center;
+.portfolio-contents .back-cover {
+    display: inline-block;
     margin-top: 3rem;
-    font-family: Baskerville, Georgia, serif;
-    font-style: italic;
-    color: #776343;
+    color: #662C36;
+}
+
+@media (max-width: 600px) {
+    .portfolio-contents {
+        padding: 0 0.5rem;
+        margin-top: 2rem;
+    }
+
+    .portfolio-contents .contents-list a {
+        grid-template-columns: 2rem 1fr;
+        font-size: 1.15rem;
+    }
 }
 </style>
 
 <section class="portfolio-contents">
 
-    <h1 class="contents-heading">Contents</h1>
+    <h1>Contents</h1>
 
-    <div class="contents-ornament" aria-hidden="true">❦</div>
+    {% assign essays = site.essay | where: "part", "Assignments" | sort: "order" %}
 
-    {% assign essays = site.essay | sort: "order" %}
-
-    <ol class="contents-list">
+    <ul class="contents-list">
         {% for essay in essays %}
-        {% if essay.order %}
+        {% if essay.title and essay.order and essay.hide_from_nav != true and essay.part_divider != true %}
         <li>
             <a href="{{ essay.url | relative_url }}">
-                <span class="contents-number">
-                    {{ essay.order }}
-                </span>
+                <span class="contents-number">{{ essay.order }}</span>
                 <span>{{ essay.title | escape }}</span>
-                <span class="contents-arrow" aria-hidden="true">→</span>
             </a>
         </li>
         {% endif %}
         {% endfor %}
-    </ol>
+    </ul>
 
     <a class="back-cover" href="{{ '/' | relative_url }}">
-        ← Return to Cover
+        Return to cover
     </a>
 
 </section>
