@@ -1,108 +1,91 @@
-
 ---
 title: Table of Contents
-layout: page
+layout: default
 permalink: /contents/
 ---
 
 <style>
-.portfolio-contents {
-    max-width: 950px;
-    margin: 3rem auto 5rem;
-    padding: 0 1.5rem;
-    font-family: Baskerville, "Libre Baskerville", Georgia, serif;
+#course-index {
+    width: 85%;
+    max-width: 1050px;
+    margin: 60px auto 100px;
+    font-family: Baskerville, "Libre Baskerville", Georgia, serif !important;
 }
 
-.portfolio-contents h1 {
-    font-size: 3.5rem;
+#course-index h1 {
+    font-size: 3rem;
     font-weight: normal;
-    color: #662C36;
-    margin-bottom: 2.5rem;
+    color: #662C36 !important;
+    margin-bottom: 40px;
 }
 
-.portfolio-contents .contents-list {
-    list-style: none !important;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid #C9C2B5;
-}
-
-.portfolio-contents .contents-list li {
-    list-style: none !important;
+#course-index .assignment-row {
+    display: grid !important;
+    grid-template-columns: 65px 1fr;
+    gap: 25px;
+    padding: 24px 0 !important;
     border-bottom: 1px solid #C9C2B5;
-    padding: 0;
-}
-
-.portfolio-contents .contents-list li::marker {
-    content: "";
-}
-
-.portfolio-contents .contents-list li::before {
-    content: none !important;
-}
-
-.portfolio-contents .contents-list a {
-    display: grid;
-    grid-template-columns: 3.5rem 1fr;
     align-items: baseline;
-    gap: 1rem;
-    padding: 1.35rem 0;
-    font-size: 1.4rem;
-    color: #662C36;
-    text-decoration: none;
 }
 
-.portfolio-contents .contents-list a:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-    background: transparent;
-}
-
-.portfolio-contents .contents-number {
-    font-size: 1rem;
+#course-index .assignment-number {
+    font-size: 1.1rem;
     color: #685E56;
 }
 
-.portfolio-contents .back-cover {
+#course-index .assignment-link {
+    font-size: 1.5rem;
+    color: #662C36 !important;
+    text-decoration: none;
+}
+
+#course-index .assignment-link:hover {
+    text-decoration: underline;
+}
+
+#course-index .return-link {
     display: inline-block;
-    margin-top: 3rem;
-    color: #662C36;
+    margin-top: 45px;
+    color: #662C36 !important;
 }
 
 @media (max-width: 600px) {
-    .portfolio-contents {
-        padding: 0 0.5rem;
-        margin-top: 2rem;
+    #course-index .assignment-row {
+        grid-template-columns: 30px 1fr;
+        gap: 12px;
     }
 
-    .portfolio-contents .contents-list a {
-        grid-template-columns: 2rem 1fr;
-        font-size: 1.15rem;
+    #course-index .assignment-link {
+        font-size: 1.2rem;
     }
 }
 </style>
 
-<section class="portfolio-contents">
+<section id="course-index">
 
-    <h1>Contents</h1>
+    <h1>Table of Contents</h1>
 
-    {% assign essays = site.essay | where: "part", "Assignments" | sort: "order" %}
+    {% assign assignments = site.essay | where: "part", "Assignments" | sort: "order" %}
 
-    <ul class="contents-list">
-        {% for essay in essays %}
-        {% if essay.title and essay.order and essay.hide_from_nav != true and essay.part_divider != true %}
-        <li>
-            <a href="{{ essay.url | relative_url }}">
-                <span class="contents-number">{{ essay.order }}</span>
-                <span>{{ essay.title | escape }}</span>
-            </a>
-        </li>
-        {% endif %}
-        {% endfor %}
-    </ul>
+    {% for assignment in assignments %}
 
-    <a class="back-cover" href="{{ '/' | relative_url }}">
-        Return to cover
+    <div class="assignment-row">
+
+        <span class="assignment-number">
+            {{ forloop.index }}
+        </span>
+
+        <a class="assignment-link"
+           href="{{ assignment.url | relative_url }}">
+            {{ assignment.title | escape }}
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+    <a class="return-link" href="/">
+        Return to homepage
     </a>
 
 </section>
