@@ -1,0 +1,22 @@
+---
+title: Table of Contents
+layout: page-narrow
+permalink: /contents/
+---
+<section class="portfolio-contents" aria-labelledby="contents-heading">
+  <h1 id="contents-heading">Contents</h1>
+  {% assign essays = site.essay | where: "part", "Assignments" | sort: "order" %}
+  <ol class="contents-list">
+    {% for essay in essays %}
+      {% if essay.title and essay.order and essay.hide_from_nav != true and essay.part_divider != true %}
+      <li>
+        <a href="{{ essay.url | relative_url }}">
+          <span class="contents-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <span>{{ essay.title | escape }}</span>
+        </a>
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+  <a class="back-cover" href="{{ '/' | relative_url }}">Return to cover</a>
+</section>

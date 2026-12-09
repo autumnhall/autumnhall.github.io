@@ -1,0 +1,22 @@
+---
+layout: default
+gallery: true
+---
+<section class="portfolio-cover" aria-labelledby="cover-title">
+  <div class="portfolio-cover-inner">
+    <div class="portfolio-cover-copy">
+      <p class="cover-kicker">University of Virginia · Fall 2026</p>
+      <h1 id="cover-title">{{ site.title | escape }}</h1>
+      <p class="cover-author">{{ page.author | default: site.author }}</p>
+      <a class="cover-link" href="{{ '/contents/' | relative_url }}">Table of contents</a>
+    </div>
+    <figure class="cover-art">
+      <img src="{{ site.data.theme.featured-image | relative_url }}"
+           alt="Two women dressing in an eighteenth-century interior"
+           width="1099" height="900" fetchpriority="high">
+      {% if site.data.theme.featured-image-credit %}
+      <figcaption>{{ site.data.theme.featured-image-credit | markdownify }}</figcaption>
+      {% endif %}
+    </figure>
+  </div>
+</section>

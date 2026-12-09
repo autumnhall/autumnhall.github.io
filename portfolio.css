@@ -1,0 +1,170 @@
+/* Autumn Hall — shared portfolio stylesheet. No Sass compilation required. */
+:root {
+  --paper: #F2EFE7;
+  --ink: #342D2B;
+  --oxblood: #662C36;
+  --rule: #C9C2B5;
+  --muted: #685E56;
+  --portfolio-font: Baskerville, "Libre Baskerville", Georgia, serif;
+  --cb-font-family-base: var(--portfolio-font);
+  --cb-font-family-display: var(--portfolio-font);
+  --cb-surface-100: var(--paper);
+  --cb-surface-200: #EAE5DB;
+  --cb-surface-300: #E2DCD1;
+  --cb-border-100: #D9D2C6;
+  --cb-border-200: var(--rule);
+  --cb-muted: var(--muted);
+  --cb-text-500: #766B61;
+  --cb-text-600: #685E56;
+  --cb-text-700: #51463F;
+  --cb-text-800: #443934;
+  --cb-text-900: var(--ink);
+  --cb-text-950: #251F1C;
+  --cb-primary-color: var(--oxblood);
+  --cb-accent-color: var(--oxblood);
+  --cb-navbar-bg: var(--oxblood);
+  --cb-navbar-text: var(--paper);
+  --cb-navbar-border: transparent;
+  --cb-footer-bg: var(--oxblood);
+  --cb-hr-color: var(--rule);
+  --cb-cta-bg: var(--oxblood);
+  --cb-cta-text: var(--paper);
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--portfolio-font);
+  --bs-link-color: var(--oxblood);
+  --bs-link-color-rgb: 102, 44, 54;
+  --bs-link-hover-color: #421C23;
+  --bs-link-hover-color-rgb: 66, 28, 35;
+}
+
+html, body, #everything, #maincontent {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+body {
+  font-family: var(--portfolio-font);
+  line-height: 1.65;
+}
+body h1, body h2, body h3, body h4, body h5, body h6,
+body .display-1, body .display-2, body .display-3, body .display-4,
+body .display-5, body .display-6, body .navbar-brand, body .essay-nav-btn,
+body .btn, body button, body input, body select, body textarea,
+body figcaption, body .tagline, body .chapter-title {
+  font-family: var(--portfolio-font);
+  letter-spacing: normal;
+}
+body h1, body h2, body h3, body h4, body h5, body h6 {
+  color: var(--oxblood);
+  font-weight: 400;
+  line-height: 1.16;
+}
+a { color: var(--oxblood); text-underline-offset: .18em; }
+a:hover { color: #421C23; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.essay-navbar, .navbar, body footer {
+  background-color: var(--oxblood) !important;
+  color: var(--paper);
+  border-color: transparent;
+}
+.essay-navbar a, .essay-navbar .essay-nav-btn, .navbar a,
+footer a, footer h2, footer p { color: var(--paper); }
+.essay-navbar a.essay-nav-btn { text-decoration: none; }
+.essay-navbar a.essay-nav-btn:hover { text-decoration: underline; }
+body .btn { border-radius: 0; text-transform: none; }
+body .btn-dark, body .btn-primary {
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+  color: var(--paper);
+}
+body .btn-outline-dark { border-color: var(--oxblood); color: var(--oxblood); }
+body .btn-outline-dark:hover { background: var(--oxblood); color: var(--paper); }
+body blockquote { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
+body figcaption { color: var(--muted); font-size: .85rem; }
+body hr { border: 0; border-top: 1px solid var(--rule); opacity: 1; }
+body .list-group-item { background-color: transparent; border-color: var(--rule); }
+body .offcanvas, body .modal-content { background-color: var(--paper); color: var(--ink); }
+
+/* Cover: the actual painting, no overlay, no decorative frame. */
+.portfolio-cover {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 5rem);
+  border-top: 6px solid var(--oxblood);
+}
+.portfolio-cover-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.portfolio-cover .cover-kicker {
+  color: var(--muted);
+  font-size: .95rem;
+  margin: 0 0 1.5rem;
+}
+.portfolio-cover h1 {
+  font-size: clamp(2.8rem, 5.1vw, 5rem);
+  line-height: 1.03;
+  margin: 0 0 1.2rem;
+  overflow-wrap: break-word;
+}
+.portfolio-cover .cover-author {
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin: 0 0 2.4rem;
+}
+.cover-link {
+  display: inline-block;
+  background: var(--oxblood);
+  color: var(--paper);
+  padding: .65rem 1.35rem;
+  font-size: 1.08rem;
+  text-decoration: none;
+}
+.cover-link:hover { color: var(--paper); background: #421C23; text-decoration: underline; }
+.cover-art { margin: 0; min-width: 0; }
+.cover-art img { display: block; width: 100%; height: auto; max-height: 75svh; object-fit: contain; }
+.cover-art figcaption { margin-top: .65rem; text-align: right; font-style: italic; }
+.cover-art figcaption p { margin: 0; }
+
+/* Separate contents page; only course assignments are shown. */
+.portfolio-contents {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) .5rem 3rem;
+}
+.portfolio-contents h1 {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  margin: 0 0 1.75rem;
+}
+.contents-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.contents-list li { border-bottom: 1px solid var(--rule); }
+.contents-list a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: .85rem .2rem;
+  color: var(--oxblood);
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+.contents-list a:hover { text-decoration: underline; background: #EAE5DB; }
+.contents-number { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.back-cover { display: inline-block; margin-top: 2rem; }
+
+@media (max-width: 767px) {
+  .portfolio-cover { min-height: auto; padding: 2.5rem 1.25rem; }
+  .portfolio-cover-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .portfolio-cover h1 { font-size: clamp(2.6rem, 9vw, 4rem); }
+  .portfolio-cover .cover-author { margin-bottom: 1.4rem; }
+  .cover-art img { max-height: none; }
+}
+
+.essay-navbar .essay-nav-btn { text-transform: none; letter-spacing: normal; font-size: .95rem; }
