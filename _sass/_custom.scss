@@ -1,20 +1,139 @@
-/* Tables */
 
-table {
-    background-color: var(--ivory);
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    --paper: #F2EFE7;
+    --ink: #342D2B;
+    --accent: #662C36;
+    --line: #C9C2B5;
+    --typeface: Baskerville, "Libre Baskerville", Georgia, serif;
 }
 
-th, td {
-    border-color: var(--gold) !important;
-}
-
-/* Sidebars and contents */
-
-.list-group-item {
+html, body, main {
     background-color: var(--paper) !important;
-    border-color: #D8CCB4;
+    color: var(--ink) !important;
 }
 
-.list-group-item:hover {
-    background-color: #EBE4D5 !important;
+/* Typography throughout the website */
+
+body, h1, h2, h3, h4, h5, h6,
+p, a, li, button, input, select, textarea,
+.navbar, .navbar-brand, .nav-link,
+.btn, .tagline, figcaption, footer,
+blockquote, table, .modal, .offcanvas {
+    font-family: var(--typeface) !important;
+}
+
+body {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--accent) !important;
+    font-weight: 400;
+    letter-spacing: normal !important;
+    line-height: 1.15;
+}
+
+/* Navigation and footer */
+
+.navbar, footer {
+    background-color: var(--accent) !important;
+    color: var(--paper) !important;
+    border: none !important;
+}
+
+.navbar a, footer a {
+    color: var(--paper) !important;
+}
+
+.navbar-brand {
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+/* Links and buttons */
+
+a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: #421C23;
+}
+
+.btn {
+    border-radius: 0 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    font-weight: 400;
+}
+
+.btn-primary, .btn-dark {
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--paper) !important;
+}
+
+/* Homepage */
+
+.home-header-half {
+    background: var(--paper) !important;
+    border: none !important;
+}
+
+.home-title {
+    color: var(--accent) !important;
+    font-weight: 400 !important;
+}
+
+.home-header-half img {
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Contents */
+
+.portfolio-contents {
+    background: var(--paper) !important;
+}
+
+.contents-list li,
+.list-group-item {
+    background: transparent !important;
+    border-color: var(--line) !important;
+}
+
+.contents-list a {
+    color: var(--accent) !important;
+}
+
+/* Essay pages */
+
+blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 0.5rem 1.5rem;
+    background: transparent;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    opacity: 1;
+}
+
+figcaption {
+    color: #696158;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Remove decorative elements */
+
+.home-title::after,
+.contents-ornament {
+    display: none !important;
 }
