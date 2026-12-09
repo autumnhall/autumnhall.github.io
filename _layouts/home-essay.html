@@ -516,71 +516,212 @@ Only show if multiple essays exist
         </div>
     </div>
 </div>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 body {
-    background-color: #F5EFE3 !important;
-    color: #302820 !important;
-    font-family: Baskerville, Georgia, serif !important;
+    background: #F7F3E9 !important;
+    color: #39342D !important;
 }
 
-.navbar {
-    background-color: #34566B !important;
-    border-bottom: 3px double #B18A49 !important;
-}
-
-.navbar a {
-    color: #FBF8F1 !important;
-}
+/* Hide original cover */
 
 .home-header-half {
-    background-color: #F5EFE3 !important;
+    display: none !important;
 }
 
-h1, h2, h3 {
-    font-family: Baskerville, Georgia, serif !important;
-    color: #34566B !important;
-    font-weight: normal !important;
+/* Custom exhibition cover */
+
+.exhibition-cover {
+    background: #F7F3E9;
+    padding: clamp(2rem, 5vw, 5rem);
+    border-bottom: 3px double #B29A6A;
 }
 
-h1 {
-    font-size: clamp(2.5rem, 5vw, 5rem) !important;
+.exhibition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    max-width: 1400px;
+    margin: auto;
 }
 
-.home-header-image img {
-    border: 4px double #B18A49 !important;
-    padding: 8px !important;
-    background-color: #FBF8F1 !important;
-    object-fit: contain !important;
+/* Title panel */
+
+.exhibition-title-panel {
+    border: 1px solid #B29A6A;
+    outline: 1px solid #B29A6A;
+    outline-offset: 6px;
+    padding: 3rem 1.5rem;
+    text-align: center;
 }
 
-.btn {
-    border-radius: 0 !important;
-    letter-spacing: 1px !important;
+.exhibition-label {
+    color: #776343;
+    font-family: Georgia, serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
 }
 
-.btn-dark, .btn-primary {
-    background-color: #34566B !important;
-    border-color: #34566B !important;
-    color: #FBF8F1 !important;
+.exhibition-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 500;
+    color: #344C50;
+    line-height: 1.05;
+    margin: 1.5rem 0;
 }
+
+.exhibition-ornament {
+    font-size: 2.5rem;
+    color: #A58B58;
+    margin: 0.5rem 0;
+}
+
+.exhibition-author {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #776343;
+}
+
+/* Painting */
+
+.exhibition-artwork {
+    margin: 0;
+}
+
+.exhibition-frame {
+    background: #FFFCF5;
+    padding: 12px;
+    border: 4px double #B29A6A;
+    box-shadow: 0 8px 25px rgba(57, 52, 45, 0.13);
+}
+
+.exhibition-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.exhibition-artwork figcaption {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #776343;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Contents button */
+
+.exhibition-button {
+    display: inline-block;
+    background: #344C50;
+    color: #FFFCF5 !important;
+    padding: 12px 25px;
+    margin-top: 1.5rem;
+    font-family: Georgia, serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-decoration: none !important;
+}
+
+.exhibition-button:hover {
+    background: #776343;
+}
+
+/* Table of contents */
 
 #table-of-contents {
-    background-color: #FBF8F1 !important;
+    background: #FFFCF5 !important;
+    padding: 4rem 1.5rem !important;
 }
 
-.list-group-item {
-    background-color: #FBF8F1 !important;
-    border-color: #D8C8AB !important;
+#table-of-contents h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 3.5rem;
+    text-align: center;
+    color: #344C50;
 }
 
-.list-group-item:hover {
-    background-color: #EBE2D2 !important;
+#table-of-contents h2::after {
+    content: "❦";
+    display: block;
+    color: #A58B58;
+    font-size: 2rem;
+    margin: 0.5rem;
 }
 
-hr {
-    border-top: 3px double #B18A49 !important;
+#table-of-contents .list-group-item {
+    background: transparent !important;
+    border-color: #D8CCB4;
 }
 
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .exhibition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exhibition-cover {
+        padding: 2rem 1.5rem;
+    }
+
+    .exhibition-title-panel {
+        padding: 2rem 1rem;
+    }
+}
 </style>
+
+<section class="exhibition-cover">
+
+    <div class="exhibition-grid">
+
+        <div class="exhibition-title-panel">
+
+            <div class="exhibition-label">
+                University of Virginia
+                <br>Fall 2026
+            </div>
+
+            <h1 class="exhibition-title">
+                {{ site.title }}
+            </h1>
+
+            <div class="exhibition-ornament" aria-hidden="true">❦</div>
+
+            <p class="exhibition-author">
+                {{ site.author }}
+            </p>
+
+            <a href="#table-of-contents"
+               class="exhibition-button">
+                Explore the Portfolio
+            </a>
+
+        </div>
+
+        <figure class="exhibition-artwork">
+
+            <div class="exhibition-frame">
+                <img src="{{ site.data.theme.featured-image | relative_url }}"
+                     alt="Two women dressing in an eighteenth-century interior">
+            </div>
+
+            <figcaption>
+                François Boucher, La Toilette (1742)
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
 {%- endif -%}
