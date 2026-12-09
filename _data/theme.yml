@@ -105,8 +105,8 @@ aside-display-mode: auto
 
 base-font-size: 1.2em            # 1.2em – 1.4em recommended for long-form reading
 
-base-font-family: theme           # 'theme' | 'Georgia' | "'YourFont', Georgia, serif"
-display-font-family: theme        # 'theme' | 'Georgia' | "'YourFont', Georgia, serif"
+base-font-family: 'Baskerville'           # 'theme' | 'Georgia' | "'YourFont', Georgia, serif"
+display-font-family: 'Georgia'        # 'theme' | 'Georgia' | "'YourFont', Georgia, serif"
 
 font-cdn:                         # only set if base/display-font-family is custom
 
