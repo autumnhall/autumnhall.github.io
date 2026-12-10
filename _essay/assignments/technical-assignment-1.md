@@ -2,25 +2,10 @@
 title: "Technical Assignment 1: CollectionBuilder"
 order: 1
 ---
-
-}
-
-.container.my-5 {
-    width: 96% !important;
-    max-width: 1600px !important;
-}
-
-.collection-embed {
-    display: block;
-    width: 100%;
-    height: 1800px;
-    border: none;
-    margin: 0 auto;
-}
+<style>
+.container.my-5 { max-width: 95% !important; }
+#scrolly { max-width: 100% !important; }
+.essay-main { width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }
 </style>
 
-<iframe
-    class="collection-embed"
-    src="/browse.html"
-    title="Eighteenth-Century Fashion and Cosmetics">
-</iframe>
+<iframe src="/browse.html" title="Fashion and Cosmetics" style="display: block; width: 100%; height: 1800px; border: 0;"></iframe>
