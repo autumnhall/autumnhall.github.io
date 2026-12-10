@@ -1,31 +1,100 @@
 ---
-title: Technical Assignment 1
+title: Dressing the Eighteenth-Century Body
 order: 8
 part: Assignments
 ---
 
-## Dressing the Eighteenth-Century Body: Fashion and Cosmetics
 
-DESCRIPTION
+<style>
+.fashion-exhibit {
+    font-family: Baskerville, "Libre Baskerville", Georgia, serif;
+    color: #242424;
+    max-width: 1000px;
+    margin: 40px auto;
+}
 
-### Fashion and Dress
+.fashion-exhibit h2 {
+    font-family: inherit;
+    font-size: 2.3rem;
+    font-weight: 400;
+    color: #242424 !important;
+    text-align: center;
+    margin-bottom: 12px;
+}
 
-{% include essay/feature/image-gallery.html objectid="beauty03;beauty04;beauty09" %}
+.fashion-exhibit h3 {
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #242424 !important;
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 28px;
+}
 
-{% include essay/feature/image-gallery.html objectid="beauty10;beauty11;beauty05" %}
+.fashion-exhibit a {
+    color: #242424 !important;
+    text-decoration: none;
+}
 
-DESCRIPTION
+.fashion-exhibit a:hover {
+    color: #795c50 !important;
+}
 
-### Cosmetics and the Toilette
+.fashion-exhibit img {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
 
-{% include essay/feature/image-gallery.html objectid="beauty01;beauty02;beauty06" %}
+.fashion-exhibit hr {
+    border: 0;
+    border-top: 1px solid #c8bdb2;
+    opacity: 1;
+    width: 80px;
+    margin: 24px auto;
+}
 
-{% include essay/feature/image-gallery.html objectid="beauty07;beauty08;beauty12" %}
+.fashion-exhibit .exhibit-date {
+    text-align: center;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    color: #70665e;
+}
 
-DESCRIPTION
+.fashion-exhibit .exhibit-credit {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #70665e;
+    margin-top: 50px;
+}
+</style>
 
-*All images are from the Metropolitan Museum of Art’s Open Access collection.*
+<div class="fashion-exhibit" markdown="1">
 
-[Explore the full collection]({{ '/browse.html' | relative_url }})
+<h2>Fashion &amp; the Toilette</h2>
 
+<div class="exhibit-date">1700–1800</div>
 
+<hr>
+
+### Dress
+
+{% include essay/feature/image-gallery.html objectid="beauty03;beauty04;beauty09" caption=false %}
+
+{% include essay/feature/image-gallery.html objectid="beauty10;beauty11;beauty05" caption=false %}
+
+<hr>
+
+### Cosmetics &amp; Personal Care
+
+{% include essay/feature/image-gallery.html objectid="beauty01;beauty02;beauty06" caption=false %}
+
+{% include essay/feature/image-gallery.html objectid="beauty07;beauty08;beauty12" caption=false %}
+
+<div class="exhibit-credit">
+Objects from the Metropolitan Museum of Art
+<br>
+<a href="{{ '/browse.html' | relative_url }}">View the collection</a>
+</div>
+
+</div>
