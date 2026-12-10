@@ -1,6 +1,6 @@
 ---
 title: "Technical Assignment 1: CollectionBuilder"
-order: 1
+order: 8
 ---
 <style>
 .container.my-5 { max-width: 95% !important; }
