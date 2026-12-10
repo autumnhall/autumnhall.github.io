@@ -491,3 +491,380 @@ body:has(.portfolio-book) {
     </div>
 
 </div>
+
+<style>
+
+/* READING NAVIGATION */
+
+.reading-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(242, 239, 231, 0.97);
+    border-bottom: 1px solid #C9C2B5;
+    font-family: Baskerville, Georgia, serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: opacity 0.3s, transform 0.3s,
+                visibility 0.3s;
+}
+
+.reading-navigation.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* READING PROGRESS BAR */
+
+.reading-progress-track {
+    height: 3px;
+    width: 100%;
+    background: #D9D0C4;
+}
+
+.reading-progress-fill {
+    height: 100%;
+    width: 0;
+    background: #662C36;
+    transition: width 0.15s ease;
+}
+
+/* TOP NAVIGATION */
+
+.reading-navigation-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 2.5rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.reading-site-title {
+    color: #662C36 !important;
+    font-size: 1rem;
+    text-decoration: none !important;
+}
+
+.reading-navigation-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.reading-chapter-count {
+    color: #685E56;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.reading-contents-link {
+    color: #662C36 !important;
+    font-size: 1rem;
+    text-decoration: none !important;
+}
+
+.reading-contents-link:hover,
+.reading-site-title:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}
+
+/* SIDE CHAPTER INDICATORS */
+
+.chapter-navigation {
+    position: fixed;
+    right: 1.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s,
+                visibility 0.3s;
+}
+
+.chapter-navigation.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.chapter-dot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    text-decoration: none !important;
+}
+
+.chapter-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #C9C2B5;
+    transition: background 0.2s,
+                transform 0.2s;
+}
+
+.chapter-dot.active::before,
+.chapter-dot:hover::before {
+    background: #662C36;
+    transform: scale(1.5);
+}
+
+/* CHAPTER TITLE ON HOVER */
+
+.chapter-dot-label {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    background: #662C36;
+    color: #F2EFE7;
+    padding: 0.4rem 0.75rem;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 0.85rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.chapter-dot:hover .chapter-dot-label,
+.chapter-dot:focus .chapter-dot-label {
+    opacity: 1;
+}
+
+/* READING SPACING */
+
+.portfolio-chapter {
+    scroll-margin-top: 65px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .chapter-navigation {
+        display: none;
+    }
+
+    .reading-navigation-inner {
+        padding: 0.65rem 1rem;
+    }
+
+    .reading-navigation-right {
+        gap: 1rem;
+    }
+
+    .reading-site-title,
+    .reading-contents-link,
+    .reading-chapter-count {
+        font-size: 0.85rem;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reading-navigation,
+    .reading-progress-fill,
+    .chapter-navigation,
+    .chapter-dot::before {
+        transition: none;
+    }
+
+}
+
+</style>
+
+<!-- TOP READING NAVIGATION -->
+
+<div class="reading-navigation"
+     id="readingNavigation">
+
+    <div class="reading-progress-track"
+         aria-hidden="true">
+
+        <div class="reading-progress-fill"
+             id="readingProgress"></div>
+
+    </div>
+
+    <nav class="reading-navigation-inner"
+         aria-label="Portfolio reading navigation">
+
+        <a class="reading-site-title"
+           href="#portfolio-top">
+            DH8991 Portfolio
+        </a>
+
+        <div class="reading-navigation-right">
+
+            <span class="reading-chapter-count"
+                  id="readingChapterCount">
+            </span>
+
+            <a class="reading-contents-link"
+               href="{{ '/contents/' | relative_url }}">
+                Contents &#9776;
+            </a>
+
+        </div>
+
+    </nav>
+
+</div>
+
+<!-- SIDE CHAPTER NAVIGATION -->
+
+<nav class="chapter-navigation"
+     id="chapterNavigation"
+     aria-label="Jump to assignment">
+
+    {% assign navigation_assignments = site.essay | where: "part", "Assignments" | sort: "order" %}
+
+    {% for essay in navigation_assignments %}
+
+    <a class="chapter-dot"
+       href="#assignment-{{ forloop.index }}"
+       aria-label="{{ essay.title | escape }}">
+
+        <span class="chapter-dot-label"
+              aria-hidden="true">
+            {{ essay.title | escape }}
+        </span>
+
+    </a>
+
+    {% endfor %}
+
+</nav>
+
+<!-- SCROLL TRACKING -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chapters = Array.from(
+        document.querySelectorAll(".portfolio-chapter")
+    );
+
+    const cover = document.querySelector(
+        ".portfolio-cover-wrapper"
+    );
+
+    const dots = document.querySelectorAll(
+        ".chapter-dot"
+    );
+
+    const navigation = document.getElementById(
+        "readingNavigation"
+    );
+
+    const sideNavigation = document.getElementById(
+        "chapterNavigation"
+    );
+
+    const progress = document.getElementById(
+        "readingProgress"
+    );
+
+    const chapterCount = document.getElementById(
+        "readingChapterCount"
+    );
+
+    if (!cover || !chapters.length) return;
+
+    function updateReadingNavigation() {
+
+        const scrollTop = window.scrollY;
+
+        const scrollableHeight =
+            document.documentElement.scrollHeight
+            - window.innerHeight;
+
+        const percentage = scrollableHeight > 0
+            ? (scrollTop / scrollableHeight) * 100
+            : 0;
+
+        progress.style.width =
+            Math.max(0, Math.min(100, percentage)) + "%";
+
+        const pastCover =
+            cover.getBoundingClientRect().bottom < 150;
+
+        navigation.classList.toggle(
+            "visible", pastCover
+        );
+
+        sideNavigation.classList.toggle(
+            "visible", pastCover
+        );
+
+        let currentChapter = 0;
+
+        chapters.forEach(function (chapter, index) {
+
+            if (
+                chapter.getBoundingClientRect().top
+                <= window.innerHeight * 0.35
+            ) {
+                currentChapter = index;
+            }
+
+        });
+
+        chapterCount.textContent =
+            (currentChapter + 1)
+            + " of "
+            + chapters.length;
+
+        dots.forEach(function (dot, index) {
+
+            dot.classList.toggle(
+                "active", index === currentChapter
+            );
+
+            if (index === currentChapter) {
+                dot.setAttribute("aria-current", "true");
+            } else {
+                dot.removeAttribute("aria-current");
+            }
+
+        });
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateReadingNavigation,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        updateReadingNavigation
+    );
+
+    updateReadingNavigation();
+
+});
+
+</script>
+
