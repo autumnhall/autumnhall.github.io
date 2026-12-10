@@ -6,7 +6,7 @@ part: Assignments
 <div style="max-width: 800px; margin: 2rem auto;">
 
     <p style="text-align: center;">
-        <a href="/objects/Blog%20Post%202.pdf"
+        <a href="/objects/Blog%20Post%20Two.pdf"
            target="_blank"
            rel="noopener"
            style="color: #662C36; font-style: italic;">
@@ -15,7 +15,7 @@ part: Assignments
     </p>
 
     <iframe
-        src="/objects/Blog%20Post%202.pdf#toolbar=0&navpanes=0&view=FitH"
+        src="/objects/Blog%20Post%20Two.pdf#toolbar=0&navpanes=0&view=FitH"
         title="Blog Post 2"
         width="100%"
         height="950"
