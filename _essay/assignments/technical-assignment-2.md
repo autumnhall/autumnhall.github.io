@@ -21,7 +21,7 @@ Lady Mary Wortley Montagu
 
 - “Saturday; The Small-Pox”
 
-<img width="1440" height="683" alt="download (2)" src="https://github.com/user-attachments/assets/dc69b08c-88bd-419b-afc6-4dbec95ffcf5" />
+<img width="700" height="400" alt="download (2)" src="https://github.com/user-attachments/assets/dc69b08c-88bd-419b-afc6-4dbec95ffcf5" />
 
 For this assignment, I wanted to experiment with distant reading using a small corpus of poems that I was already familiar with through my thesis research. I thought it would be interesting to see what I might notice about these poems when looking at them through a different lens. In looking at my Cirrus visualization, I was particularly interested in the prominence of words like “goddess,” “nymph,” and “beauty” alongside words like “stinking,” “foul,” and “vain.” Much of Swift’s satire depends upon the juxtaposition of these kinds of language, and I thought it was interesting to see this play out visually. I also found myself thinking about the limitations of a word cloud when working with satirical poetry, given how much our understanding of these words depends upon the context in which they appear. Had I encountered this visualization without any prior knowledge of the poems, I wonder what kinds of assumptions I would have made about their representations of women and beauty.
 
