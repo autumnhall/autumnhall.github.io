@@ -1,51 +1,116 @@
-<footer class="bg-black pt-4 mt-auto container-fluid">
 
-    <div class="row border-bottom border-white pb-4 mb-2">
+<style>
 
-        <div class="col-md-7 px-4 mt-3">
+footer.portfolio-footer {
+    background: #662C36 !important;
+    color: #F2EFE7 !important;
+    font-family: Baskerville, Georgia, serif;
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    margin-top: auto;
+    border-top: 4px double #C9B1A9;
+}
 
-            <h2 class="h4"><a href="{{ '/' | relative_url }}" class="text-white">{{ site.title }}</a></h2>
-            <p class="text-white"><small>{{ site.description }}</small></p>
-            <nav>
-                <ul id="footer-nav" class="nav nav-pills ">
-                    {%- assign navItems = site.data.config-nav | where_exp: 'item', 'item.dropdown_parent == nil' -%}
-                    {% for nav in navItems %}
-                    <li class="nav-item">
-                    {% if nav.stub %}
-                        <a class="nav-link text-light{% if page.url == nav.stub %} active{% endif %}" {% if page.url == nav.stub %}aria-current="page" {% endif %}href="{{ nav.stub | relative_url }}">{{ nav.display_name }}</a>
-                    {%- else -%}
-                    {% assign childStub = site.data.config-nav | where_exp: 'item', 'item.dropdown_parent == nav.display_name' | first %}
-                        <a class="nav-link text-light{% if page.url == childStub.stub %} active{% endif %}" {% if page.url == childStub.stub %}aria-current="page" {% endif %}href="{{ childStub.stub | relative_url }}">{{ nav.display_name }}</a>
-                    {% endif %}
-                    </li>
-                    {%- endfor -%}
-                </ul>
-            </nav>
+.portfolio-footer .footer-title {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 2rem;
+    font-weight: normal;
+    color: #F2EFE7 !important;
+    margin: 0 0 0.75rem;
+}
 
-        </div>
+.portfolio-footer .footer-author {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+}
 
-        <div class="col-md-5 mt-3 text-center">
+.portfolio-footer .footer-university {
+    font-size: 1rem;
+    font-style: italic;
+    color: #E1D5CD !important;
+    margin-bottom: 1.5rem;
+}
 
-           {% if site.organization-logo-nav %}<p class="text-md-end">
-                <a href="{{ site.organization-link }}">
-                    <img id="footer-logo" class="img-fluid" src="{{ site.organization-logo-nav | relative_url }}" alt="{{ site.organization-name | escape }} home">
-                </a>
-            </p>
-            {% endif %}
-            <p class="text-white text-md-end" id="footer-credits">
-                <small><em>built with</em>
-                    <a href="https://collectionbuilder.github.io/" title="CollectionBuilder">
-                        <img src="{{ '/assets/img/collectionbuilder-logo.png' | relative_url }}" class="img-fluid" alt="CollectionBuilder" >
-                    </a>
-                </small>
-            </p>
+.portfolio-footer .footer-rule {
+    width: 60px;
+    height: 1px;
+    background: #C9B1A9;
+    margin: 1.5rem auto;
+}
 
-        </div>
+.portfolio-footer .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
 
-    </div>
+.portfolio-footer a {
+    color: #F2EFE7 !important;
+    text-decoration: none;
+    text-underline-offset: 4px;
+}
 
-    <div class="col-md-12 text-center pt-3 pb-1">
-        <p class="text-white">Last updated {{ site.time | date: '%Y' }}</p>
-    </div>
+.portfolio-footer a:hover {
+    text-decoration: underline;
+}
+
+.portfolio-footer .footer-credits {
+    font-size: 0.85rem;
+    color: #E1D5CD !important;
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-footer .footer-copyright {
+    font-size: 0.8rem;
+    color: #E1D5CD !important;
+    margin-bottom: 0;
+}
+
+</style>
+
+<footer class="portfolio-footer">
+
+    <h2 class="footer-title">
+        DH8991 Portfolio
+    </h2>
+
+    <p class="footer-author">
+        Autumn Hall
+    </p>
+
+    <p class="footer-university">
+        University of Virginia &middot; Fall 2026
+    </p>
+
+    <div class="footer-rule" aria-hidden="true"></div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+
+        <a href="{{ '/' | relative_url }}">
+            Home
+        </a>
+
+        <a href="{{ '/contents/' | relative_url }}">
+            Contents
+        </a>
+
+    </nav>
+
+    <p class="footer-credits">
+        Created with
+        <a href="https://collectionbuilder.github.io/">
+            CollectionBuilder
+        </a>
+        and
+        <a href="https://github.com/CollectionBuilder/cb-essay">
+            CB-Essay
+        </a>
+    </p>
+
+    <p class="footer-copyright">
+        &copy; 2026 Autumn Hall
+    </p>
 
 </footer>
