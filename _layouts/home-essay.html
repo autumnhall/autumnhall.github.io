@@ -89,3 +89,71 @@ body {
     </figure>
 
 </section>
+
+
+<style>
+.portfolio-reading {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    font-family: Baskerville, Georgia, serif;
+    color: #342D2B;
+}
+
+.portfolio-chapter {
+    padding: 4rem 0;
+    border-top: 1px solid #B8A9A0;
+    scroll-margin-top: 40px;
+}
+
+.portfolio-chapter h2.chapter-heading {
+    font-family: Baskerville, Georgia, serif;
+    color: #662C36 !important;
+    font-size: 2.5rem;
+    font-weight: normal;
+    margin-bottom: 2rem;
+}
+
+.portfolio-chapter p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.portfolio-chapter img {
+    max-width: 100%;
+    height: auto;
+}
+
+.portfolio-chapter a {
+    color: #662C36;
+}
+
+.portfolio-chapter iframe {
+    max-width: 100%;
+}
+</style>
+
+<div class="portfolio-reading">
+
+  {% assign assignments = site.essay | where: "part", "Assignments" | sort: "order" %}
+
+  {% for essay in assignments %}
+    {% if essay.title and essay.order and essay.hide_from_nav != true and essay.part_divider != true %}
+
+      <section class="portfolio-chapter" id="{{ essay.slug }}">
+
+        <h2 class="chapter-heading">
+          {{ essay.title }}
+        </h2>
+
+        <div class="chapter-content">
+          {{ essay.content }}
+        </div>
+
+      </section>
+
+    {% endif %}
+  {% endfor %}
+
+</div>
+
