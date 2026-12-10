@@ -1,4 +1,3 @@
-
 ---
 layout: default
 gallery: true
@@ -6,23 +5,38 @@ gallery: true
 
 <style>
 
-html {
+/* GENERAL STYLING */
+
+html:has(.portfolio-book) {
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
 }
 
-body {
-    background: #F2EFE7 !important;
+.portfolio-book {
+    background: #F2EFE7;
     color: #342D2B;
+    font-family: Baskerville, Georgia, serif;
 }
 
-/* =========================
-   HOMEPAGE COVER
-   ========================= */
+body:has(.portfolio-book) {
+    background: #F2EFE7 !important;
+}
+
+.portfolio-book * {
+    box-sizing: border-box;
+}
+
+/* HOMEPAGE COVER */
 
 .portfolio-cover-wrapper {
-    background: #F2EFE7;
-    border-top: 6px solid #662C36;
-    font-family: Baskerville, Georgia, serif;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top: 5px solid #662C36;
+    scroll-snap-align: start;
 }
 
 .portfolio-cover {
@@ -30,13 +44,13 @@ body {
     grid-template-columns: 1fr 1.3fr;
     align-items: center;
     gap: 5rem;
+    width: 100%;
     max-width: 1450px;
-    min-height: 95vh;
     margin: 0 auto;
-    padding: 4rem 6rem;
+    padding: 4rem 6rem 7rem;
 }
 
-.portfolio-cover .university-label {
+.university-label {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -47,10 +61,9 @@ body {
 .portfolio-cover h1 {
     font-family: Baskerville, Georgia, serif !important;
     color: #662C36 !important;
-    font-size: clamp(3rem, 5vw, 5rem);
+    font-size: clamp(3.5rem, 6vw, 6rem);
     font-weight: normal;
     line-height: 1.05;
-    max-width: 13ch;
     margin-bottom: 1.5rem;
 }
 
@@ -58,22 +71,22 @@ body {
     width: 65px;
     height: 1px;
     background: #662C36;
-    margin: 1.8rem 0;
+    margin: 2rem 0;
 }
 
-.portfolio-cover .author-name {
+.author-name {
     font-size: 1.8rem;
     color: #342D2B;
     margin-bottom: 0.4rem;
 }
 
-.portfolio-cover .course-details {
+.course-details {
     font-size: 1.1rem;
     font-style: italic;
     color: #685E56;
 }
 
-.portfolio-cover .contents-button {
+.contents-button {
     display: inline-block;
     background: #662C36;
     color: #F2EFE7 !important;
@@ -82,10 +95,10 @@ body {
     font-size: 1.1rem;
     text-decoration: none !important;
     border: 1px solid #662C36;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background 0.25s, color 0.25s;
 }
 
-.portfolio-cover .contents-button:hover {
+.contents-button:hover {
     background: transparent;
     color: #662C36 !important;
 }
@@ -108,44 +121,88 @@ body {
     color: #685E56;
 }
 
-/* =========================
-   CONTINUOUS READING
-   ========================= */
+/* HOMEPAGE SCROLL ARROW */
 
-.portfolio-reading {
-    background: #F2EFE7;
-    color: #342D2B;
-    font-family: Baskerville, Georgia, serif;
+.portfolio-scroll {
+    position: absolute;
+    bottom: 1.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
 }
 
+.portfolio-scroll a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #662C36 !important;
+    text-decoration: none !important;
+}
+
+.scroll-label {
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+}
+
+.scroll-arrow {
+    font-size: 2rem;
+    line-height: 1.5;
+    animation: gentle-bounce 2.5s infinite;
+}
+
+@keyframes gentle-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* ASSIGNMENT SECTIONS */
+
 .portfolio-chapter {
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 6rem 3rem;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 6rem 2rem;
     border-top: 1px solid #C9C2B5;
-    scroll-margin-top: 2rem;
-    overflow-wrap: break-word;
+    scroll-snap-align: start;
+    background: #F2EFE7;
+}
+
+.portfolio-chapter:nth-child(even) {
+    background: #F8F5EF;
+}
+
+.chapter-inner {
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .chapter-header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
 }
 
 .chapter-number {
     font-size: 0.85rem;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: #685E56;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .chapter-header h2 {
     font-family: Baskerville, Georgia, serif !important;
-    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
     font-weight: normal;
     color: #662C36 !important;
-    line-height: 1.2;
+    line-height: 1.15;
+    max-width: 850px;
+    margin: 0 auto;
 }
 
 .chapter-rule {
@@ -155,10 +212,13 @@ body {
     margin: 2rem auto;
 }
 
+/* ASSIGNMENT CONTENT */
+
 .chapter-content {
     font-family: Baskerville, Georgia, serif;
     font-size: 1.2rem;
     line-height: 1.8;
+    overflow-wrap: break-word;
 }
 
 .chapter-content p {
@@ -169,10 +229,10 @@ body {
 .chapter-content h2,
 .chapter-content h3,
 .chapter-content h4 {
-    font-family: Baskerville, Georgia, serif;
+    font-family: Baskerville, Georgia, serif !important;
     color: #662C36;
     font-weight: normal;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
     margin-bottom: 1rem;
 }
 
@@ -219,54 +279,53 @@ body {
     overflow-x: auto;
 }
 
-/* =========================
-   END OF PORTFOLIO
-   ========================= */
+/* CHAPTER ENDING */
+
+.chapter-ending {
+    text-align: center;
+    color: #662C36;
+    font-size: 1.6rem;
+    margin-top: 4rem;
+}
+
+/* END OF PORTFOLIO */
 
 .portfolio-ending {
     text-align: center;
-    padding: 3rem 1.5rem 5rem;
-    font-family: Baskerville, Georgia, serif;
-}
-
-.portfolio-ending .ending-ornament {
-    font-size: 1.8rem;
-    color: #662C36;
-    margin-bottom: 1.5rem;
+    padding: 5rem 2rem;
+    background: #F2EFE7;
+    border-top: 1px solid #C9C2B5;
 }
 
 .portfolio-ending a {
     color: #662C36;
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-style: italic;
-    text-decoration: underline;
     text-underline-offset: 5px;
 }
 
-/* =========================
-   MOBILE STYLING
-   ========================= */
+.ending-ornament {
+    font-size: 2rem;
+    color: #662C36;
+    margin-bottom: 1.5rem;
+}
+
+/* MOBILE STYLING */
 
 @media (max-width: 768px) {
 
     .portfolio-cover {
         grid-template-columns: 1fr;
-        padding: 3rem 2rem;
+        padding: 3rem 1.5rem 7rem;
         gap: 2.5rem;
-        min-height: auto;
     }
 
     .portfolio-cover h1 {
-        font-size: clamp(2.8rem, 9vw, 4rem);
-    }
-
-    .portfolio-cover .university-label {
-        font-size: 0.75rem;
-        margin-bottom: 1.5rem;
+        font-size: clamp(3rem, 10vw, 4.5rem);
     }
 
     .portfolio-chapter {
-        padding: 3.5rem 1.5rem;
+        padding: 4rem 1.5rem;
     }
 
     .chapter-content {
@@ -274,112 +333,161 @@ body {
     }
 
     .chapter-header {
-        margin-bottom: 2rem;
+        margin-bottom: 2.5rem;
     }
 
+    html:has(.portfolio-book) {
+        scroll-snap-type: none;
+    }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
-    html {
+
+    html:has(.portfolio-book) {
         scroll-behavior: auto;
+        scroll-snap-type: none;
     }
+
+    .scroll-arrow {
+        animation: none;
+    }
+
 }
 
 </style>
 
-<!-- HOMEPAGE COVER -->
+{% assign assignments = site.essay | where: "part", "Assignments" | sort: "order" %}
 
-<div class="portfolio-cover-wrapper" id="portfolio-top">
+<div class="portfolio-book">
 
-    <section class="portfolio-cover">
+    <!-- COVER PAGE -->
 
-        <div class="cover-text">
+    <section class="portfolio-cover-wrapper"
+             id="portfolio-top">
 
-            <p class="university-label">
-                University of Virginia
-            </p>
+        <div class="portfolio-cover">
 
-            <h1>A Portfolio in Digital Humanities</h1>
+            <div class="cover-text">
 
-            <div class="cover-rule" aria-hidden="true"></div>
+                <p class="university-label">
+                    University of Virginia
+                </p>
 
-            <p class="author-name">
-                {{ site.author }}
-            </p>
+                <h1>DH8991 Portfolio</h1>
 
-            <p class="course-details">
-                DH 8991 &middot; Fall 2026
-            </p>
+                <div class="cover-rule"
+                     aria-hidden="true"></div>
 
-            <a class="contents-button"
-               href="{{ '/contents/' | relative_url }}">
-                Table of Contents
+                <p class="author-name">
+                    Autumn Hall
+                </p>
+
+                <p class="course-details">
+                    Fall 2026
+                </p>
+
+                <a class="contents-button"
+                   href="{{ '/contents/' | relative_url }}">
+                    Table of Contents
+                </a>
+
+            </div>
+
+            <figure>
+
+                <img src="{{ '/assets/img/toilette.jpg' | relative_url }}"
+                     alt="La Toilette by François Boucher">
+
+                <figcaption>
+                    François Boucher,
+                    <em>La Toilette</em> (1742).
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        {% if assignments.size > 0 %}
+
+        <div class="portfolio-scroll">
+
+            <a href="#assignment-1">
+
+                <span class="scroll-label">
+                    Explore the Portfolio
+                </span>
+
+                <span class="scroll-arrow"
+                      aria-hidden="true">
+                    &darr;
+                </span>
+
             </a>
 
         </div>
 
-        <figure>
-
-            <img src="{{ '/assets/img/toilette.jpg' | relative_url }}"
-                 alt="La Toilette by François Boucher">
-
-            <figcaption>
-                François Boucher, <em>La Toilette</em> (1742).
-            </figcaption>
-
-        </figure>
+        {% endif %}
 
     </section>
 
-</div>
+    <!-- CONTINUOUS ASSIGNMENTS -->
 
-<!-- CONTINUOUSLY SCROLLING ASSIGNMENTS -->
+    <div class="portfolio-reading">
 
-<div class="portfolio-reading">
+        {% for essay in assignments %}
 
-    {% assign assignments = site.essay | where: "part", "Assignments" | sort: "order" %}
+        <section class="portfolio-chapter"
+                 id="assignment-{{ forloop.index }}">
 
-    {% for essay in assignments %}
+            <div class="chapter-inner">
 
-    <section class="portfolio-chapter"
-             id="{{ essay.slug }}">
+                <header class="chapter-header">
 
-        <header class="chapter-header">
+                    <p class="chapter-number">
+                        Assignment {{ forloop.index }}
+                    </p>
 
-            <p class="chapter-number">
-                Assignment {{ forloop.index }}
-            </p>
+                    <h2>{{ essay.title }}</h2>
 
-            <h2>{{ essay.title }}</h2>
+                    <div class="chapter-rule"
+                         aria-hidden="true"></div>
 
-            <div class="chapter-rule"
-                 aria-hidden="true"></div>
+                </header>
 
-        </header>
+                <div class="chapter-content">
 
-        <div class="chapter-content">
+                    {{ essay.content | markdownify }}
 
-            {{ essay.content | markdownify }}
+                </div>
 
-        </div>
+                <div class="chapter-ending"
+                     aria-hidden="true">
+                    &#10087;
+                </div>
 
-    </section>
+            </div>
 
-    {% endfor %}
+        </section>
 
-</div>
+        {% endfor %}
 
-<!-- END OF PORTFOLIO -->
-
-<div class="portfolio-ending">
-
-    <div class="ending-ornament"
-         aria-hidden="true">
-        &#10087;
     </div>
 
-    <a href="#portfolio-top">
-        Return to cover
-    </a>
+    <!-- END OF PORTFOLIO -->
+
+    <div class="portfolio-ending">
+
+        <div class="ending-ornament"
+             aria-hidden="true">
+            &#10086;
+        </div>
+
+        <a href="#portfolio-top">
+            Return to Cover
+        </a>
+
+    </div>
 
 </div>
