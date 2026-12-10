@@ -1,195 +1,30 @@
 
----
-layout: default
-gallery: true
----
+<div class="portfolio-reading">
 
-<style>
-body {
-    background: #F2EFE7 !important;
-}
+    {% assign assignments = site.essay | where: "part", "Assignments" | sort: "order" %}
 
-.portfolio-cover-wrapper {
-    background: #F2EFE7;
-    border-top: 6px solid #662C36;
-    font-family: Baskerville, Georgia, serif;
-}
+    {% for essay in assignments %}
 
-.portfolio-cover {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    align-items: center;
-    gap: 5rem;
-    max-width: 1450px;
-    min-height: 78vh;
-    margin: 0 auto;
-    padding: 5rem 6rem 3rem;
-}
+    <section class="portfolio-chapter" id="{{ essay.slug }}">
 
-.portfolio-cover .university-label {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: #685E56;
-    margin-bottom: 2rem;
-}
+        <header class="chapter-header">
 
-.portfolio-cover h1 {
-    font-family: Baskerville, Georgia, serif !important;
-    color: #662C36 !important;
-    font-size: clamp(3rem, 5vw, 5rem);
-    font-weight: normal;
-    line-height: 1.05;
-    max-width: 13ch;
-    margin-bottom: 1.5rem;
-}
-
-.portfolio-cover .cover-rule {
-    width: 65px;
-    height: 1px;
-    background: #662C36;
-    margin: 1.8rem 0;
-}
-
-.portfolio-cover .author-name {
-    font-size: 1.8rem;
-    color: #342D2B;
-    margin-bottom: 0.4rem;
-}
-
-.portfolio-cover .course-details {
-    font-size: 1.1rem;
-    font-style: italic;
-    color: #685E56;
-}
-
-.portfolio-cover .contents-button {
-    display: inline-block;
-    background: #662C36;
-    color: #F2EFE7 !important;
-    padding: 0.85rem 1.8rem;
-    margin-top: 1.5rem;
-    font-size: 1.1rem;
-    text-decoration: none !important;
-    border: 1px solid #662C36;
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-.portfolio-cover .contents-button:hover {
-    background: transparent;
-    color: #662C36 !important;
-}
-
-.portfolio-cover figure {
-    margin: 0;
-}
-
-.portfolio-cover img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.portfolio-cover figcaption {
-    font-size: 0.85rem;
-    font-style: italic;
-    text-align: right;
-    margin-top: 0.8rem;
-    color: #685E56;
-}
-
-.portfolio-scroll {
-    text-align: center;
-    padding: 0 1rem 3rem;
-}
-
-.portfolio-scroll a {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    color: #662C36 !important;
-    font-size: 1rem;
-    font-style: italic;
-    text-decoration: none !important;
-}
-
-.portfolio-scroll .scroll-arrow {
-    display: block;
-    font-size: 1.8rem;
-    margin-top: 0.25rem;
-    transition: transform 0.2s ease;
-}
-
-.portfolio-scroll a:hover .scroll-arrow {
-    transform: translateY(5px);
-}
-
-@media (max-width: 768px) {
-    .portfolio-cover {
-        grid-template-columns: 1fr;
-        padding: 3rem 2rem;
-        gap: 2.5rem;
-        min-height: auto;
-    }
-
-    .portfolio-cover h1 {
-        font-size: clamp(2.8rem, 9vw, 4rem);
-    }
-
-    .portfolio-cover .university-label {
-        font-size: 0.75rem;
-        margin-bottom: 1.5rem;
-    }
-}
-</style>
-
-<div class="portfolio-cover-wrapper">
-
-    <section class="portfolio-cover">
-
-        <div class="cover-text">
-
-            <p class="university-label">
-                University of Virginia
+            <p class="chapter-number">
+                Assignment {{ forloop.index }}
             </p>
 
-            <h1>{{ site.title }}</h1>
+            <h2>{{ essay.title }}</h2>
 
-            <div class="cover-rule" aria-hidden="true"></div>
+            <div class="chapter-rule"></div>
 
-            <p class="author-name">
-                {{ site.author }}
-            </p>
+        </header>
 
-            <p class="course-details">
-                DH 8991 &middot; Fall 2026
-            </p>
-
-            <a class="contents-button"
-               href="{{ '/contents/' | relative_url }}">
-                Table of Contents
-            </a>
-
+        <div class="chapter-content">
+            {{ essay.content | markdownify }}
         </div>
-
-        <figure>
-            <img src="{{ '/assets/img/toilette.jpg' | relative_url }}"
-                 alt="La Toilette by François Boucher">
-
-            <figcaption>
-                François Boucher, <em>La Toilette</em> (1742).
-            </figcaption>
-        </figure>
 
     </section>
 
-    <div class="portfolio-scroll">
-        <a href="{{ '/contents/' | relative_url }}">
-            Explore the Portfolio
-            <span class="scroll-arrow" aria-hidden="true">
-                &darr;
-            </span>
-        </a>
-    </div>
+    {% endfor %}
 
 </div>
