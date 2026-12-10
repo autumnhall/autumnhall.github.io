@@ -3,7 +3,7 @@ title: Pedagogical Assignment
 order: 7
 part: Assignments
 ---
-Lesson Plan:[Kepler Workshop Planning.docx.pdf](https://github.com/user-attachments/files/36120152/Kepler.Workshop.Planning.docx.pdf)
+Lesson Plan: [Kepler Workshop Planning.docx.pdf](https://github.com/user-attachments/files/36120152/Kepler.Workshop.Planning.docx.pdf)
 
 Reflection:
 This pedagogical session was so exciting because Michael, Ken, and I were all fairly new to the platform, and we got to learn quite a bit as we were preparing our lesson. I initially heard about [kepler.gl](http://kepler.gl) at a summer institute that I attended, and I had briefly mentioned it to the group as a potential learning opportunity. I was excited to hear that they decided to go with this option for our presentation (and admittedly a bit daunted, too, given how little experience I had with the software). I thought that it was so interesting to test the functionalities of the software across our different disciplines, and I really enjoyed hearing about how Michael and Ken envisioned using the tool in their own research.
