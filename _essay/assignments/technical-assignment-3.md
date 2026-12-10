@@ -4,5 +4,7 @@ order: 10
 part: Assignments
 ---
 
-[https://github.com/user-attachments/assets/680b431e-1857-4b63-8150-7cdac9669b77]
+<video autoplay loop muted playsinline controls style="display:block; width:100%; max-width:450px; margin:30px auto;">
+  <source src="/objects/scaniverse.mp4" type="video/mp4">
+</video>
 
