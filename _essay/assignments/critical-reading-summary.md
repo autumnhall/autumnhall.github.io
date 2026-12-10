@@ -3,22 +3,27 @@ title: Critical Reading Summary
 order: 2
 part: Assignments
 ---
-     While reading some of the early definitions of digital humanities for our first course session, I found myself thinking about the difference between contributing to a piece of scholarship and being recognized as one of its authors. Many of the qualities that make digital humanities appealing to me, including the opportunity to work with people outside of my own discipline, also raise questions about how we understand authorship in academic settings. Written between 2010 and 2017, the essays we read for this session reflect a period in which scholars were working to establish DH within institutions that had their own conventions for recognizing academic labor. I am interested in how these conventions informed the definitions of digital humanities that emerged during this period.
+<div style="max-width: 800px; margin: 2rem auto;">
 
-     In “What Is Digital Humanities and What’s It Doing in English Departments?” Matthew Kirschenbaum describes Brian Croxall’s experience at the 2009 MLA convention. Having received no job interviews, Croxall decided that he could not justify the expense of attending and arranged for his paper to be read in his absence. He also posted the paper on his blog, where it became “by many orders of magnitude the most widely seen and read paper” from the convention (59). What interests me about this anecdote is the discrepancy between the reception of Croxall’s scholarship and his own experience of the convention. Though the publication of the paper afforded Croxall an opportunity to participate in the intellectual life of MLA, many of the professional benefits of attending a conference as an early-career scholar arise from networking opportunities and conversations that take place outside of the panels themselves. Kirschenbaum’s description of digital humanities as “bound up with infrastructure” invites us to consider the economic circumstances in which scholars make use of this infrastructure (60). The circulation of Croxall’s paper illustrates the possibilities of digital publication, though his participation in other aspects of academic life remained subject to the financial circumstances that initially motivated him to publish the paper online.
+    <p style="text-align: center;">
+        <a href="/objects/Critical%20Reading%20Summary.pdf"
+           target="_blank"
+           rel="noopener"
+           style="color: #662C36; font-style: italic;">
+            View or Download Critical Reading Summary (PDF)
+        </a>
+    </p>
 
-     The relationship between academic employment and participation in scholarly discourse also informs my reading of Stephen Ramsay’s “Who’s In and Who’s Out” and Bethany Nowviskie’s account of the origins of the phrase “more hack; less yack.” In defining digital humanities through the assertion that “Digital Humanities is about building things,” Ramsay ascribes intellectual value to a kind of work that has historically fallen outside of what we consider scholarship in the humanities. Nowviskie’s essay gives us some insight into the working lives of the people who do much of this building. Though “more hack; less yack” originated as a “goofball joke” about the format of academic conferences at THATCamp, Nowviskie explains its appeal from the perspective of university staff: “too much yack and not enough hack in the working day makes us come in early and stay late.” An afternoon spent discussing a digital project might constitute an afternoon of research for a faculty member, while the librarian involved in that discussion must devote additional hours to their other professional responsibilities. How might this difference in their working conditions shape the contributions each person makes to the project? Nowviskie’s essay adds another dimension to the question Ramsay poses, since membership in the DH community does little to change the terms under which many of its members are working.
-The distinction between the work of faculty and that of university staff also shapes the life of a digital project following its publication. In “Open Stacks: Making DH Labor Visible,” Laura Braunstein imagines a faculty member who, upon retirement, expects the library to maintain a website “exactly the way it looks and feels today” while updating it “as technology changes.” The emphasis on preserving the appearance of the website is interesting given the amount of work that might go into reproducing its design as software becomes obsolete. In order to fulfill this request, a librarian would need to understand the decisions the scholar made in constructing the website and consider how changes to its design might affect a reader’s understanding of the material. To what extent does the preservation of a digital project require its reconstruction? Braunstein’s addition of “stack” to the vocabulary of hack and yack also prompted me to consider how infrequently I think about the labor involved in maintaining the digital resources I use in my own research. As Braunstein notes, scholarship has long depended on “invisible (gendered) labor in the academy.” Given the history of this labor within the humanities, I would like to see some of the conversations surrounding authorship in DH extend to the people who assume responsibility for a project after its publication.
+    <iframe
+        src="/objects/Critical%20Reading%20Summary.pdf#toolbar=0&navpanes=0&view=FitH"
+        title="Critical Reading Summary"
+        width="100%"
+        height="950"
+        loading="lazy"
+        style="border: 1px solid #C9C2B5;
+               background: #F2EFE7;
+               display: block;
+               margin: 1.5rem auto;">
+    </iframe>
 
-     These questions about academic labor also have implications for the ways in which graduate students are encouraged to pursue digital humanities. In her contribution to “The Dark Side of the Digital Humanities,” Wendy Hui Kyong Chun expresses concern about the tendency toward “rewriting political and pedagogical problems into technological ones” (Chun et al. 495). Her discussion of Lauren Berlant’s concept of “cruel optimism” offers another way of thinking about Kirschenbaum’s anecdote about Croxall (Chun et al. 495). Though the circulation of his paper speaks to the possibilities of digital publication, the circumstances that prompted him to publish his paper on his blog are familiar to many graduate students. As someone interested in incorporating digital methods into my own research, I would also like to learn more about how scholars document their contributions to collaborative projects and how universities account for these contributions when evaluating their work. Much of my research concerns the difficulties of recovering the intellectual contributions of women whose labor has been obscured in the historical record.
-
-Works Cited
-Braunstein, Laura. “Open Stacks: Making DH Labor Visible.” dh+lib, 7 June 2017, https://dhandlib.org/open-stacks-making-dh-labor-visible/.
-     Chun, Wendy Hui Kyong, et al. “The Dark Side of the Digital Humanities.” Debates in the Digital Humanities 2016, edited by Matthew K.
-     Gold and Lauren F. Klein, University of Minnesota Press, 2016, pp. 493–509. https://doi.org/10.5749/j.ctt1cn6thb.41.
-Kirschenbaum, Matthew G. “What Is Digital Humanities and What’s It Doing in English Departments?” ADE Bulletin, no. 150, 2010, pp. 55–61.  
-     https://doi.org/10.1632/ade.150.55.
-Nowviskie, Bethany. “On the Origin of ‘Hack’ and ‘Yack.’” Journal of Digital Humanities, vol. 3, no. 2, summer 2014,
-     https://journalofdigitalhumanities.org/3-2/on-the-origin-of-hack-and-yack-by-bethany-nowviskie/.
-Ramsay, Stephen. “Who’s In and Who’s Out.” Defining Digital Humanities: A Reader, edited by Melissa Terras, Julianne Nyhan, and Edward
-     Vanhoutte, Ashgate, 2013, pp. 239–41.
+</div>
